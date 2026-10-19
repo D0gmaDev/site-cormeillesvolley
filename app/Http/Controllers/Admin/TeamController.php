@@ -24,7 +24,7 @@ class TeamController extends Controller
 
     public function create(): Response
     {
-        $players = Player::orderBy('last_name')->get(['id', 'first_name', 'last_name']);
+        $players = Player::orderBy('last_name')->orderBy('first_name')->get(['id', 'first_name', 'last_name']);
 
         return Inertia::render('admin/teams/Create', [
             'players' => $players->map(fn ($p) => [
@@ -60,7 +60,7 @@ class TeamController extends Controller
     public function edit(Team $equipe): Response
     {
         $equipe->load(['players']);
-        $players = Player::orderBy('last_name')->get(['id', 'first_name', 'last_name']);
+        $players = Player::orderBy('last_name')->orderBy('first_name')->get(['id', 'first_name', 'last_name']);
 
         return Inertia::render('admin/teams/Edit', [
             'team' => [

@@ -186,7 +186,7 @@ const deletePhoto = () => {
                     <div v-else class="space-y-2">
                         <div v-for="(player, index) in form.players" :key="player.id" class="flex items-center gap-4 rounded border p-3">
                             <span class="w-48 font-medium">{{ getPlayerName(player.id) }}</span>
-                            <Input v-model.number="player.number" type="number" placeholder="N°" class="w-20" />
+                            <Input :model-value="player.number ?? undefined" type="number" @update:model-value="player.number = $event === '' ? null : Number($event)" placeholder="N°" class="w-20" />
                             <select v-model="player.position" class="flex-1 rounded-md border border-gray-300 px-3 py-2">
                                 <option value="">Sélectionner un poste...</option>
                                 <option v-for="pos in currentPositions" :key="pos" :value="pos">{{ pos }}</option>

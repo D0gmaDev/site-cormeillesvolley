@@ -24,7 +24,7 @@ class PlayerController extends Controller
             });
         }
 
-        $players = $query->withCount('teams')->orderBy('last_name')->paginate(20);
+        $players = $query->withCount('teams')->orderBy('last_name')->orderBy('first_name')->paginate(20);
 
         return Inertia::render('admin/players/Index', [
             'players' => [
@@ -55,7 +55,7 @@ class PlayerController extends Controller
     {
         $validated = $request->validate([
             'first_name' => 'required|string|max:100',
-            'last_name' => 'required|string|max:100',
+            'last_name' => 'nullable|string|max:100',
             'birth_date' => 'nullable|date',
         ]);
 
@@ -92,7 +92,7 @@ class PlayerController extends Controller
     {
         $validated = $request->validate([
             'first_name' => 'required|string|max:100',
-            'last_name' => 'required|string|max:100',
+            'last_name' => 'nullable|string|max:100',
             'birth_date' => 'nullable|date',
         ]);
 

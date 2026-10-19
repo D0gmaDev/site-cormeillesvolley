@@ -49,8 +49,8 @@ const photoInput = ref<HTMLInputElement | null>(null);
                             <Input id="first_name" v-model="form.first_name" required class="mt-1" />
                         </div>
                         <div>
-                            <Label for="last_name">Nom</Label>
-                            <Input id="last_name" v-model="form.last_name" required class="mt-1" />
+                            <Label for="last_name">Nom (optionnel)</Label>
+                            <Input id="last_name" v-model="form.last_name" class="mt-1" />
                         </div>
                     </div>
 

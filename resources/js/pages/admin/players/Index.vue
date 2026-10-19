@@ -9,7 +9,7 @@ import AdminLayout from '@/layouts/AdminLayout.vue';
 interface Player {
     id: number;
     first_name: string;
-    last_name: string;
+    last_name: string | null;
     photo_url: string;
     teams_count: number;
 }
@@ -31,8 +31,10 @@ const searchPlayers = () => {
     router.get('/admin/joueurs', { search: search.value }, { preserveState: true });
 };
 
+const fullName = (p: Player) => `${p.first_name} ${p.last_name ?? ''}`.trim();
+
 const deletePlayer = (player: Player) => {
-    if (confirm(`Supprimer "${player.first_name} ${player.last_name}" ?`)) {
+    if (confirm(`Supprimer "${fullName(player)}" ?`)) {
         router.delete(`/admin/joueurs/${player.id}`);
     }
 };
@@ -78,7 +80,7 @@ const deletePlayer = (player: Player) => {
                             <td class="whitespace-nowrap px-6 py-4">
                                 <div class="flex items-center gap-3">
                                     <img :src="player.photo_url" class="h-10 w-10 rounded-full object-cover" />
-                                    <span class="font-medium text-raisin">{{ player.first_name }} {{ player.last_name }}</span>
+                                    <span class="font-medium text-raisin">{{ fullName(player) }}</span>
                                 </div>
                             </td>
                             <td class="whitespace-nowrap px-6 py-4 text-gray-600">{{ player.teams_count }}</td>

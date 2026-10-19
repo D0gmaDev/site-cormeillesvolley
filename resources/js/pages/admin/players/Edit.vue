@@ -16,7 +16,7 @@ interface Team {
 interface Player {
     id: number;
     first_name: string;
-    last_name: string;
+    last_name: string | null;
     birth_date: string | null;
     photo: string | null;
     photo_url: string;
@@ -29,9 +29,11 @@ interface Props {
 
 const props = defineProps<Props>();
 
+const fullName = `${props.player.first_name} ${props.player.last_name ?? ''}`.trim();
+
 const form = useForm({
     first_name: props.player.first_name,
-    last_name: props.player.last_name,
+    last_name: props.player.last_name ?? '',
     birth_date: props.player.birth_date || '',
     photo: null as File | null,
 });
@@ -59,7 +61,7 @@ const deletePhoto = () => {
 </script>
 
 <template>
-    <AdminLayout :title="`Éditer ${player.first_name} ${player.last_name}`">
+    <AdminLayout :title="`Éditer ${fullName}`">
         <div class="space-y-6">
             <div class="flex items-center gap-4">
                 <Link href="/admin/joueurs">
@@ -69,7 +71,7 @@ const deletePhoto = () => {
                     </Button>
                 </Link>
                 <h1 class="text-3xl font-bold uppercase tracking-tight text-raisin">
-                    Éditer {{ player.first_name }} {{ player.last_name }}
+                    Éditer {{ fullName }}
                 </h1>
             </div>
 
@@ -83,8 +85,8 @@ const deletePhoto = () => {
                                 <Input id="first_name" v-model="form.first_name" required class="mt-1" />
                             </div>
                             <div>
-                                <Label for="last_name">Nom</Label>
-                                <Input id="last_name" v-model="form.last_name" required class="mt-1" />
+                                <Label for="last_name">Nom (optionnel)</Label>
+                                <Input id="last_name" v-model="form.last_name" class="mt-1" />
                             </div>
                         </div>
 

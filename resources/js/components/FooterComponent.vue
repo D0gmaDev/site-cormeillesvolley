@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
 import { Mail, MapPin } from 'lucide-vue-next';
+import type { AppPageProps } from '@/types';
 
 const currentYear = new Date().getFullYear();
 
@@ -11,7 +12,7 @@ interface Partner {
     url: string | null;
 }
 
-const page = usePage<{ partners: Partner[] }>();
+const page = usePage<AppPageProps<{ partners: Partner[] }>>();
 const partners = page.props.partners;
 
 const usefulLinks = [
